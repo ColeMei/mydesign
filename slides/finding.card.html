@@ -1,0 +1,30 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Key finding slide" subtitle="Big-statement slide — restrained accent, generous whitespace" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  .slide{width:1280px;height:720px;box-sizing:border-box;background:var(--surface-page);
+    color:var(--text-body);padding:110px 120px;display:flex;flex-direction:column;justify-content:center;}
+  .eyebrow{font-family:var(--font-ui);font-size:var(--slide-eyebrow);font-weight:600;
+    text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--accent-strong);margin-bottom:36px;}
+  .stat{font-family:var(--font-serif);font-size:150px;font-weight:500;line-height:0.95;
+    letter-spacing:-0.03em;color:var(--text-body);font-variation-settings:"opsz" 72;}
+  .stat em{font-style:normal;color:var(--accent);}
+  .claim{font-family:var(--font-serif);font-size:var(--slide-h3);font-weight:400;
+    line-height:1.25;margin:40px 0 0;max-width:24ch;color:var(--text-body);}
+  .claim b{color:var(--accent-strong);font-weight:600;}
+  .src{font-family:var(--font-mono);font-size:18px;color:var(--text-faint);margin-top:48px;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="eyebrow">Key finding</div>
+  <div class="stat"><em>63%</em> of agents</div>
+  <p class="claim">executed an injected instruction when the tool call was <b>unsandboxed</b> — and none did once jailed.</p>
+  <div class="src">SEC-bench · n = 214 tasks · 2026</div>
+</div>
+</body>
+</html>

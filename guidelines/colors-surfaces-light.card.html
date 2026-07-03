@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" viewport="700x210" name="Surfaces & text (light)" subtitle="Rose Pine Dawn — warm paper, never pure white" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--surface-page); padding: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .chip { height: 60px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .name { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--text-body); margin: 8px 0 2px; }
+  .var  { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .txtrow { display: flex; gap: 20px; margin-top: 16px; align-items: baseline; }
+  .txtrow span { font-family: var(--font-sans); font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div><div class="chip" style="background: var(--surface-page);"></div><div class="name">Page</div><div class="var">--surface-page</div></div>
+    <div><div class="chip" style="background: var(--surface-card);"></div><div class="name">Card</div><div class="var">--surface-card</div></div>
+    <div><div class="chip" style="background: var(--surface-raised);"></div><div class="name">Raised</div><div class="var">--surface-raised</div></div>
+    <div><div class="chip" style="background: var(--surface-sunken);"></div><div class="name">Sunken</div><div class="var">--surface-sunken</div></div>
+  </div>
+  <div class="txtrow">
+    <span style="color: var(--text-body); font-weight:600;">Body text</span>
+    <span style="color: var(--text-muted);">Muted / meta</span>
+    <span style="color: var(--text-faint);">Faint / caption</span>
+  </div>
+</body>
+</html>

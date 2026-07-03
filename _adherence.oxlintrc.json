@@ -1,0 +1,367 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/callout/**",
+              "components/code/**",
+              "components/diagram/**",
+              "components/figure/**",
+              "components/table/**",
+              "components/tag/**",
+              "ui_kits/blog/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Newsreader|DM Sans|JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: Newsreader, DM Sans, JetBrains Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Callout'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|title|icon|children|key|ref|className|style|children)$/]",
+        "message": "<Callout> doesn't accept that prop. Declared props: tone, title, icon, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tok'] > JSXAttribute > JSXIdentifier[name!=/^(?:t|children|key|ref|className|style|children)$/]",
+        "message": "<Tok> doesn't accept that prop. Declared props: t, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTable'] > JSXAttribute > JSXIdentifier[name!=/^(?:columns|rows|caption|numberFrom|align|dense|children|key|ref|className|style|children)$/]",
+        "message": "<DataTable> doesn't accept that prop. Declared props: columns, rows, caption, numberFrom, align, dense, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LegendItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|color|label|key|ref|className|style|children)$/]",
+        "message": "<LegendItem> doesn't accept that prop. Declared props: tone, color, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Figure'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|label|caption|align|frame|maxWidth|children|key|ref|className|style|children)$/]",
+        "message": "<Figure> doesn't accept that prop. Declared props: src, alt, label, caption, align, frame, maxWidth, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Figure'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center)$/]",
+        "message": "<Figure> align must be one of 'left' | 'center'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TagChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|count|href|active|as|children|key|ref|className|style|children)$/]",
+        "message": "<TagChip> doesn't accept that prop. Declared props: label, count, href, active, as, children."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Callout": {
+        "replaces": []
+      },
+      "Tok": {
+        "replaces": []
+      },
+      "DataTable": {
+        "replaces": []
+      },
+      "LegendItem": {
+        "replaces": []
+      },
+      "Figure": {
+        "replaces": []
+      },
+      "TagChip": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-2",
+      "--accent-2-soft",
+      "--accent-soft",
+      "--accent-strong",
+      "--border",
+      "--border-accent",
+      "--border-strong",
+      "--border-width",
+      "--border-width-thick",
+      "--diagram-patched",
+      "--diagram-patched-fill",
+      "--diagram-vulnerable",
+      "--diagram-vulnerable-fill",
+      "--duration-fast",
+      "--duration-normal",
+      "--duration-slow",
+      "--ease-out",
+      "--ease-standard",
+      "--focus-ring",
+      "--font-body",
+      "--font-code",
+      "--font-display",
+      "--font-heading",
+      "--font-mono",
+      "--font-sans",
+      "--font-serif",
+      "--font-size-2xl",
+      "--font-size-2xs",
+      "--font-size-3xl",
+      "--font-size-4xl",
+      "--font-size-base",
+      "--font-size-lg",
+      "--font-size-md",
+      "--font-size-sm",
+      "--font-size-xl",
+      "--font-size-xs",
+      "--font-ui",
+      "--leading-code",
+      "--leading-normal",
+      "--leading-relaxed",
+      "--leading-snug",
+      "--leading-tight",
+      "--link",
+      "--link-hover",
+      "--measure",
+      "--measure-narrow",
+      "--measure-wide",
+      "--optical-display",
+      "--optical-heading",
+      "--optical-text",
+      "--radius-full",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-sm",
+      "--radius-xl",
+      "--radius-xs",
+      "--rp-base",
+      "--rp-foam",
+      "--rp-gold",
+      "--rp-hl-high",
+      "--rp-hl-low",
+      "--rp-hl-med",
+      "--rp-iris",
+      "--rp-love",
+      "--rp-muted",
+      "--rp-overlay",
+      "--rp-pine",
+      "--rp-rose",
+      "--rp-subtle",
+      "--rp-surface",
+      "--rp-text",
+      "--shadow-focus",
+      "--shadow-lg",
+      "--shadow-md",
+      "--shadow-none",
+      "--shadow-sm",
+      "--slide-body",
+      "--slide-eyebrow",
+      "--slide-h2",
+      "--slide-h3",
+      "--slide-lead",
+      "--slide-mono",
+      "--slide-title",
+      "--space-0",
+      "--space-1",
+      "--space-10",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--space-9",
+      "--state-danger",
+      "--state-danger-soft",
+      "--state-info",
+      "--state-info-soft",
+      "--state-safe",
+      "--state-safe-soft",
+      "--state-warning",
+      "--state-warning-soft",
+      "--surface-card",
+      "--surface-page",
+      "--surface-raised",
+      "--surface-sunken",
+      "--text-body",
+      "--text-faint",
+      "--text-muted",
+      "--text-on-accent",
+      "--tracking-label",
+      "--tracking-normal",
+      "--tracking-tight",
+      "--tracking-wide",
+      "--weight-bold",
+      "--weight-light",
+      "--weight-medium",
+      "--weight-regular",
+      "--weight-semibold",
+      "--z-base",
+      "--z-overlay",
+      "--z-raised",
+      "--z-sticky",
+      "--z-toast"
+    ],
+    "tokenKinds": {
+      "--rp-base": "color",
+      "--rp-surface": "color",
+      "--rp-overlay": "color",
+      "--rp-muted": "color",
+      "--rp-subtle": "color",
+      "--rp-text": "font",
+      "--rp-love": "color",
+      "--rp-gold": "color",
+      "--rp-rose": "color",
+      "--rp-pine": "color",
+      "--rp-foam": "color",
+      "--rp-iris": "color",
+      "--rp-hl-low": "color",
+      "--rp-hl-med": "color",
+      "--rp-hl-high": "color",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--surface-raised": "color",
+      "--surface-sunken": "color",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-faint": "font",
+      "--text-on-accent": "font",
+      "--accent": "color",
+      "--accent-strong": "color",
+      "--accent-soft": "color",
+      "--accent-2": "color",
+      "--accent-2-soft": "color",
+      "--link": "color",
+      "--link-hover": "color",
+      "--border": "color",
+      "--border-strong": "color",
+      "--border-accent": "color",
+      "--state-danger": "color",
+      "--state-danger-soft": "color",
+      "--state-warning": "color",
+      "--state-warning-soft": "color",
+      "--state-safe": "color",
+      "--state-safe-soft": "color",
+      "--state-info": "color",
+      "--state-info-soft": "color",
+      "--diagram-vulnerable": "color",
+      "--diagram-vulnerable-fill": "color",
+      "--diagram-patched": "color",
+      "--diagram-patched-fill": "color",
+      "--focus-ring": "color",
+      "--font-serif": "font",
+      "--font-sans": "font",
+      "--font-mono": "font",
+      "--font-display": "font",
+      "--font-heading": "font",
+      "--font-body": "font",
+      "--font-ui": "font",
+      "--font-code": "font",
+      "--weight-light": "font",
+      "--weight-regular": "font",
+      "--weight-medium": "font",
+      "--weight-semibold": "font",
+      "--weight-bold": "font",
+      "--font-size-2xs": "font",
+      "--font-size-xs": "font",
+      "--font-size-sm": "font",
+      "--font-size-base": "font",
+      "--font-size-md": "font",
+      "--font-size-lg": "font",
+      "--font-size-xl": "font",
+      "--font-size-2xl": "font",
+      "--font-size-3xl": "font",
+      "--font-size-4xl": "font",
+      "--leading-tight": "font",
+      "--leading-snug": "font",
+      "--leading-normal": "font",
+      "--leading-relaxed": "font",
+      "--leading-code": "font",
+      "--tracking-tight": "font",
+      "--tracking-normal": "font",
+      "--tracking-wide": "font",
+      "--tracking-label": "font",
+      "--optical-display": "other",
+      "--optical-heading": "other",
+      "--optical-text": "other",
+      "--slide-body": "spacing",
+      "--slide-lead": "spacing",
+      "--slide-h3": "spacing",
+      "--slide-h2": "spacing",
+      "--slide-title": "spacing",
+      "--slide-mono": "spacing",
+      "--slide-eyebrow": "spacing",
+      "--space-0": "spacing",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--space-9": "spacing",
+      "--space-10": "spacing",
+      "--measure": "spacing",
+      "--measure-narrow": "spacing",
+      "--measure-wide": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-full": "radius",
+      "--border-width": "spacing",
+      "--border-width-thick": "spacing",
+      "--shadow-none": "shadow",
+      "--shadow-sm": "shadow",
+      "--shadow-md": "shadow",
+      "--shadow-lg": "shadow",
+      "--shadow-focus": "shadow",
+      "--ease-standard": "other",
+      "--ease-out": "other",
+      "--duration-fast": "other",
+      "--duration-normal": "other",
+      "--duration-slow": "other",
+      "--z-base": "other",
+      "--z-raised": "other",
+      "--z-sticky": "other",
+      "--z-overlay": "other",
+      "--z-toast": "other"
+    },
+    "fontFamilies": [
+      "DM Sans",
+      "JetBrains Mono",
+      "Newsreader"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Brand accents" subtitle="Rose / terracotta primary · dusty violet secondary" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--surface-page); padding: 22px; }
+  .row { display: flex; gap: 14px; }
+  .sw { flex: 1; }
+  .chip {
+    height: 74px; border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    display: flex; align-items: flex-end; padding: 8px 10px;
+    font-family: var(--font-mono); font-size: 11px; color: #fffaf3;
+  }
+  .name { font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+          color: var(--text-body); margin: 8px 0 2px; }
+  .role { font-family: var(--font-ui); font-size: 11px; color: var(--text-faint); }
+  .var  { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw">
+      <div class="chip" style="background: var(--accent);">#d7827e</div>
+      <div class="name">Rose · Primary</div>
+      <div class="var">--accent</div>
+    </div>
+    <div class="sw">
+      <div class="chip" style="background: var(--accent-strong);">#b4637a</div>
+      <div class="name">Love · Emphatic</div>
+      <div class="var">--accent-strong</div>
+    </div>
+    <div class="sw">
+      <div class="chip" style="background: var(--accent-2);">#907aa9</div>
+      <div class="name">Iris · Secondary</div>
+      <div class="var">--accent-2</div>
+    </div>
+    <div class="sw">
+      <div class="chip" style="background: var(--accent-soft); color: var(--accent-strong);">wash</div>
+      <div class="name">Rose wash</div>
+      <div class="var">--accent-soft</div>
+    </div>
+    <div class="sw">
+      <div class="chip" style="background: var(--accent-2-soft); color: var(--accent-2);">wash</div>
+      <div class="name">Iris wash</div>
+      <div class="var">--accent-2-soft</div>
+    </div>
+  </div>
+</body>
+</html>

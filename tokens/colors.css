@@ -1,0 +1,173 @@
+/* ============================================================
+   Cole Design System — Color
+   ------------------------------------------------------------
+   Built on the Rose Pine palette family.
+   Light  = Rose Pine Dawn  (warm paper)
+   Dark   = Rose Pine main  (deep muted ink)
+   Never pure white, never pure black.
+
+   Layer 1: raw palette scales (--rp-*)  — do not use directly in UI
+   Layer 2: semantic aliases (--text-*, --surface-*, --accent-*,
+            --border-*, --state-*) — THESE are what components use.
+
+   Theming: :root ships the light theme. [data-theme="dark"]
+   overrides it. prefers-color-scheme is honoured unless the
+   author pins a theme with data-theme.
+   ============================================================ */
+
+:root {
+  /* ---- Rose Pine Dawn (raw) ---- */
+  --rp-base:        #faf4ed;
+  --rp-surface:     #fffaf3;
+  --rp-overlay:     #f2e9e1;
+  --rp-muted:       #9893a5;
+  --rp-subtle:      #797593;
+  --rp-text:        #575279;
+  --rp-love:        #b4637a; /* rose-red   */
+  --rp-gold:        #ea9d34;
+  --rp-rose:        #d7827e; /* terracotta */
+  --rp-pine:        #286983;
+  --rp-foam:        #56949f;
+  --rp-iris:        #907aa9; /* dusty violet */
+  --rp-hl-low:      #f4ede8;
+  --rp-hl-med:      #dfdad9;
+  --rp-hl-high:     #cecacd;
+
+  /* ---- Semantic: surfaces ---- */
+  --surface-page:      var(--rp-base);      /* app / page background      */
+  --surface-card:      var(--rp-surface);   /* cards, code blocks         */
+  --surface-raised:    var(--rp-overlay);   /* popovers, table headers    */
+  --surface-sunken:    var(--rp-hl-low);    /* wells, inline code         */
+
+  /* ---- Semantic: text ---- */
+  --text-body:      var(--rp-text);         /* primary reading text       */
+  --text-muted:     var(--rp-subtle);       /* secondary / meta           */
+  --text-faint:     var(--rp-muted);        /* captions, disabled         */
+  --text-on-accent: #fffaf3;                /* text over a filled accent  */
+
+  /* ---- Semantic: brand accents ---- */
+  --accent:          var(--rp-rose);        /* PRIMARY — rose / terracotta */
+  --accent-strong:   var(--rp-love);        /* pressed / emphatic links    */
+  --accent-soft:     #f3e2dd;               /* rose wash (backgrounds)     */
+  --accent-2:        var(--rp-iris);        /* SECONDARY — dusty violet    */
+  --accent-2-soft:   #ece4f2;               /* iris wash                   */
+
+  /* Link colors resolve from the accent */
+  --link:            var(--rp-rose);
+  --link-hover:      var(--rp-love);
+
+  /* ---- Semantic: borders & lines ---- */
+  --border:         var(--rp-hl-med);       /* default hairline           */
+  --border-strong:  var(--rp-hl-high);      /* emphasized divider         */
+  --border-accent:  var(--rp-rose);         /* focused / accented edge    */
+
+  /* ---- Semantic states (security + system) ----
+     Danger/warning are reserved for hazard states and never used as brand
+     color. Safe/info lean teal so they read as "system", not "brand". */
+  --state-danger:       #b4637a;            /* love  — error / vulnerable */
+  --state-danger-soft:  #f5e0e3;
+  --state-warning:      #c1801a;            /* gold (darkened for AA)     */
+  --state-warning-soft: #f8ead0;
+  --state-safe:         #286983;            /* pine  — patched / secure   */
+  --state-safe-soft:    #dceaef;
+  --state-info:         #56949f;            /* foam  — note / info        */
+  --state-info-soft:    #dbeaec;
+
+  /* ---- Security-diagram semantic pair (explicit) ---- */
+  --diagram-vulnerable:      var(--state-danger);
+  --diagram-vulnerable-fill: var(--state-danger-soft);
+  --diagram-patched:         var(--state-safe);
+  --diagram-patched-fill:    var(--state-safe-soft);
+
+  /* ---- Focus ring ---- */
+  --focus-ring: color-mix(in oklab, var(--rp-rose) 55%, transparent);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   DARK — Rose Pine main
+   ============================================================ */
+[data-theme="dark"] {
+  --rp-base:        #191724;
+  --rp-surface:     #1f1d2e;
+  --rp-overlay:     #26233a;
+  --rp-muted:       #6e6a86;
+  --rp-subtle:      #908caa;
+  --rp-text:        #e0def4;
+  --rp-love:        #eb6f92;
+  --rp-gold:        #f6c177;
+  --rp-rose:        #ebbcba;
+  --rp-pine:        #31748f;
+  --rp-foam:        #9ccfd8;
+  --rp-iris:        #c4a7e7;
+  --rp-hl-low:      #21202e;
+  --rp-hl-med:      #403d52;
+  --rp-hl-high:     #524f67;
+
+  --text-on-accent: #191724;
+
+  --accent-soft:    #2e2632;
+  --accent-2-soft:  #2b2740;
+
+  --link:           var(--rp-rose);
+  --link-hover:     var(--rp-love);
+
+  --state-danger:       #eb6f92;
+  --state-danger-soft:  #33222c;
+  --state-warning:      #f6c177;
+  --state-warning-soft: #332b1e;
+  --state-safe:         #9ccfd8;
+  --state-safe-soft:    #1c2a2e;
+  --state-info:         #9ccfd8;
+  --state-info-soft:    #1c2a2e;
+
+  --focus-ring: color-mix(in oklab, var(--rp-rose) 50%, transparent);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------
+   Auto (OS-preference) dark: opt in by setting data-theme="auto"
+   on <html>. Values mirror [data-theme="dark"] exactly.
+   For zero-config auto without an attribute, set data-theme from
+   the OS in a tiny inline script (see readme). Default :root is light.
+   ------------------------------------------------------------ */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --rp-base:        #191724;
+    --rp-surface:     #1f1d2e;
+    --rp-overlay:     #26233a;
+    --rp-muted:       #6e6a86;
+    --rp-subtle:      #908caa;
+    --rp-text:        #e0def4;
+    --rp-love:        #eb6f92;
+    --rp-gold:        #f6c177;
+    --rp-rose:        #ebbcba;
+    --rp-pine:        #31748f;
+    --rp-foam:        #9ccfd8;
+    --rp-iris:        #c4a7e7;
+    --rp-hl-low:      #21202e;
+    --rp-hl-med:      #403d52;
+    --rp-hl-high:     #524f67;
+
+    --text-on-accent: #191724;
+    --accent-soft:    #2e2632;
+    --accent-2-soft:  #2b2740;
+    --link:           var(--rp-rose);
+    --link-hover:     var(--rp-love);
+
+    --state-danger:       #eb6f92;
+    --state-danger-soft:  #33222c;
+    --state-warning:      #f6c177;
+    --state-warning-soft: #332b1e;
+    --state-safe:         #9ccfd8;
+    --state-safe-soft:    #1c2a2e;
+    --state-info:         #9ccfd8;
+    --state-info-soft:    #1c2a2e;
+
+    --focus-ring: color-mix(in oklab, var(--rp-rose) 50%, transparent);
+
+    color-scheme: dark;
+  }
+}

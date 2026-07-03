@@ -1,0 +1,15 @@
+/* ============================================================
+   Cole Design System — Webfonts
+   Newsreader (serif display/headings), DM Sans (body/UI),
+   JetBrains Mono (code/data). All three are the trio already
+   in use on blog.colemei.com. Served from Google Fonts CDN.
+   ============================================================ */
+
+/* Newsreader — editorial serif for display + headings */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap");
+
+/* DM Sans — body + UI */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap");
+
+/* JetBrains Mono — code, data, diagram labels */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");

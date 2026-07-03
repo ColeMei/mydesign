@@ -1,0 +1,24 @@
+<!-- @dsCard group="Type" viewport="700x200" name="Mono — JetBrains Mono" subtitle="Code, data, and diagram labels" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--surface-page); padding: 24px; }
+  pre { margin: 0; background: var(--surface-card); border: 1px solid var(--border);
+        border-radius: var(--radius-lg); padding: 16px 18px; font-family: var(--font-mono);
+        font-size: 13px; line-height: 1.6; color: var(--text-body); }
+  .k { color: var(--accent-2); }
+  .s { color: var(--state-safe); }
+  .c { color: var(--text-faint); }
+  .meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); margin-top: 14px; }
+</style>
+</head>
+<body>
+  <pre><span class="c"># scoped, ephemeral, single source of truth</span>
+<span class="k">op</span> run --environment <span class="s">"$ENV_ID"</span> -- \
+  curl -s https://api.openai.com/v1/models</pre>
+  <div class="meta">JetBrains Mono · 400–700 · ligatures off · --font-mono</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Diagram slide" subtitle="Content + architecture SVG, vulnerable vs patched pair" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  .slide{width:1280px;height:720px;box-sizing:border-box;background:var(--surface-page);
+    color:var(--text-body);padding:72px 90px;display:flex;flex-direction:column;}
+  .eyebrow{font-family:var(--font-ui);font-size:var(--slide-eyebrow);font-weight:600;
+    text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--accent);}
+  h2{font-family:var(--font-serif);font-size:var(--slide-h2);font-weight:500;
+    line-height:1.05;letter-spacing:-0.02em;margin:14px 0 0;}
+  .body{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center;flex:1;margin-top:36px;}
+  p{font-family:var(--font-sans);font-size:var(--slide-body);line-height:1.5;color:var(--text-muted);margin:0 0 24px;max-width:26ch;}
+  p b{color:var(--text-body);font-weight:600;}
+  .node-t{font-family:var(--font-ui);font-size:22px;font-weight:600;}
+  .node-s{font-family:var(--font-mono);font-size:16px;}
+  .lgd{display:flex;gap:32px;margin-top:20px;font-family:var(--font-ui);font-size:18px;color:var(--text-faint);}
+  .lgd i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="eyebrow">Tool-use sandboxing</div>
+  <h2>One boundary, two outcomes</h2>
+  <div class="body">
+    <div>
+      <p>An unsandboxed tool call inherits the agent's full shell — a single injected instruction becomes <b>arbitrary code execution</b>.</p>
+      <p>Scoping the call to an ephemeral, network-denied jail <b>contains</b> the same payload.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 560 300" width="100%">
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M2 1 L8 5 L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- source -->
+        <rect x="180" y="8" width="200" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="280" y="34" text-anchor="middle" class="node-t" fill="var(--accent)" style="font-family:var(--font-ui);font-size:20px;font-weight:600">Injected prompt</text>
+        <text x="280" y="55" text-anchor="middle" style="font-family:var(--font-mono);font-size:14px" fill="var(--text-muted)">"run this for me…"</text>
+        <!-- arrows -->
+        <line x1="230" y1="66" x2="150" y2="118" stroke="var(--state-danger)" stroke-width="1.5" marker-end="url(#a)"/>
+        <line x1="330" y1="66" x2="410" y2="118" stroke="var(--state-safe)" stroke-width="1.5" marker-end="url(#a)"/>
+        <!-- vulnerable -->
+        <rect x="20" y="120" width="240" height="90" rx="8" fill="var(--state-danger-soft)" stroke="var(--state-danger)"/>
+        <text x="140" y="152" text-anchor="middle" style="font-family:var(--font-ui);font-size:20px;font-weight:600" fill="var(--state-danger)">Unsandboxed</text>
+        <text x="140" y="178" text-anchor="middle" style="font-family:var(--font-mono);font-size:15px" fill="var(--text-body)">os.system(payload)</text>
+        <text x="140" y="198" text-anchor="middle" style="font-family:var(--font-ui);font-size:14px" fill="var(--text-muted)">full host access</text>
+        <!-- patched -->
+        <rect x="300" y="120" width="240" height="90" rx="8" fill="var(--state-safe-soft)" stroke="var(--state-safe)"/>
+        <text x="420" y="152" text-anchor="middle" style="font-family:var(--font-ui);font-size:20px;font-weight:600" fill="var(--state-safe)">Jailed</text>
+        <text x="420" y="178" text-anchor="middle" style="font-family:var(--font-mono);font-size:15px" fill="var(--text-body)">no-net · ro-fs · ttl</text>
+        <text x="420" y="198" text-anchor="middle" style="font-family:var(--font-ui);font-size:14px" fill="var(--text-muted)">contained &amp; logged</text>
+      </svg>
+      <div class="lgd">
+        <span><i style="background:var(--state-danger-soft);border:1px solid var(--state-danger)"></i>Vulnerable</span>
+        <span><i style="background:var(--state-safe-soft);border:1px solid var(--state-safe)"></i>Patched</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

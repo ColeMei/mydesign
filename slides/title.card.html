@@ -1,0 +1,42 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Title slide" subtitle="Research deck cover — Rose Pine main, serif display" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  .slide{
+    width:1280px;height:720px;box-sizing:border-box;
+    background:var(--surface-page);color:var(--text-body);
+    padding:96px 110px;display:flex;flex-direction:column;justify-content:space-between;
+    position:relative;overflow:hidden;
+  }
+  .eyebrow{font-family:var(--font-ui);font-size:var(--slide-eyebrow);font-weight:600;
+    text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--accent);}
+  .title{font-family:var(--font-serif);font-size:var(--slide-title);font-weight:500;
+    line-height:1.04;letter-spacing:-0.02em;margin:28px 0 0;max-width:20ch;
+    font-variation-settings:"opsz" 72;}
+  .sub{font-family:var(--font-serif);font-style:italic;font-size:var(--slide-lead);
+    color:var(--text-muted);margin:32px 0 0;max-width:34ch;}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;
+    font-family:var(--font-ui);font-size:var(--slide-body);color:var(--text-faint);}
+  .foot .who{color:var(--text-muted);}
+  .rule{position:absolute;left:110px;top:300px;width:88px;height:4px;background:var(--accent);border-radius:2px;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div>
+    <div class="eyebrow">AI Security · Research</div>
+    <h1 class="title">Adversarial by design</h1>
+    <span class="rule"></span>
+    <p class="sub">Threat models for LLM agents that execute code.</p>
+  </div>
+  <div class="foot">
+    <span class="who">Cole Mei · University of Melbourne</span>
+    <span>2026</span>
+  </div>
+</div>
+</body>
+</html>

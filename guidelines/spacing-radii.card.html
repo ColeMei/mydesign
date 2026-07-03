@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Radii & borders" subtitle="Subtle corners (3–12px), thin hairlines over heavy shadow" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--surface-page); padding: 22px 24px; display: flex; gap: 18px; align-items: flex-end; }
+  .demo { text-align: center; }
+  .box { width: 84px; height: 60px; background: var(--surface-card); border: 1px solid var(--border); }
+  .name { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 8px; }
+  .sh { box-shadow: var(--shadow-md); border: none; }
+</style>
+</head>
+<body>
+  <div class="demo"><div class="box" style="border-radius:var(--radius-sm)"></div><div class="name">sm · 4px</div></div>
+  <div class="demo"><div class="box" style="border-radius:var(--radius-md)"></div><div class="name">md · 6px</div></div>
+  <div class="demo"><div class="box" style="border-radius:var(--radius-lg)"></div><div class="name">lg · 8px</div></div>
+  <div class="demo"><div class="box" style="border-radius:var(--radius-xl)"></div><div class="name">xl · 12px</div></div>
+  <div class="demo"><div class="box sh" style="border-radius:var(--radius-lg)"></div><div class="name">shadow-md</div></div>
+</body>
+</html>

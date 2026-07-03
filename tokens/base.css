@@ -1,0 +1,195 @@
+/* ============================================================
+   Cole Design System — base element styling
+   ------------------------------------------------------------
+   Sensible, brand-correct defaults for raw HTML (blog prose,
+   reports, widgets). Consumers get readable output with zero
+   classes. Everything resolves from the token layer.
+   ============================================================ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-page);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-normal);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Headings — Newsreader, editorial ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-body);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-variation-settings: "opsz" var(--optical-display);
+}
+h2 {
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--tracking-tight);
+  font-variation-settings: "opsz" var(--optical-heading);
+  margin-top: var(--space-8);
+}
+h3 {
+  font-size: var(--font-size-xl);
+  margin-top: var(--space-7);
+}
+h4 {
+  font-size: var(--font-size-lg);
+  margin-top: var(--space-6);
+}
+h5, h6 {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+
+/* ---- Prose ---- */
+p {
+  margin: 0 0 var(--space-5);
+  text-wrap: pretty;
+}
+p, li { max-width: var(--measure); }
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--link-hover) 45%, transparent);
+}
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-xs);
+}
+
+strong, b { font-weight: var(--weight-semibold); color: var(--text-body); }
+em, i { font-style: italic; }
+
+small { font-size: var(--font-size-xs); color: var(--text-muted); }
+
+hr {
+  border: none;
+  border-top: var(--border-width) solid var(--border);
+  margin: var(--space-7) 0;
+}
+
+/* ---- Lists ---- */
+ul, ol { margin: 0 0 var(--space-5); padding-left: var(--space-5); }
+li { margin: var(--space-2) 0; }
+li::marker { color: var(--text-faint); }
+
+/* ---- Blockquote ---- */
+blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-left: var(--border-width-thick) solid var(--accent);
+  color: var(--text-muted);
+  font-style: italic;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* ---- Code ---- */
+code, kbd, samp, pre {
+  font-family: var(--font-code);
+  font-feature-settings: "liga" 0;
+}
+:not(pre) > code {
+  background: var(--surface-sunken);
+  color: var(--accent-strong);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.12em 0.4em;
+  font-size: 0.88em;
+}
+pre {
+  background: var(--surface-card);
+  color: var(--text-body);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  overflow-x: auto;
+  line-height: var(--leading-code);
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-5);
+}
+pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-5);
+}
+th, td {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border);
+}
+th {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  background: var(--surface-raised);
+}
+tbody tr:hover { background: var(--surface-sunken); }
+
+/* ---- Figures ---- */
+figure { margin: var(--space-6) 0; }
+figcaption {
+  font-size: var(--font-size-xs);
+  color: var(--text-faint);
+  font-style: italic;
+  margin-top: var(--space-3);
+  line-height: var(--leading-snug);
+  max-width: var(--measure);
+}
+img { max-width: 100%; height: auto; }
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

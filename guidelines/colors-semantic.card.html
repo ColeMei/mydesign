@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Semantic & security states" subtitle="Danger / warning / safe / info — reserved, never brand" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--surface-page); padding: 22px; }
+  .row { display: flex; gap: 14px; }
+  .sw { flex: 1; }
+  .chip { height: 56px; border-radius: var(--radius-md); border: 1px solid; display: flex; align-items: center; justify-content: center;
+          font-family: var(--font-ui); font-size: 12px; font-weight: 600; }
+  .name { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--text-body); margin: 8px 0 2px; }
+  .var  { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .note { font-family: var(--font-ui); font-size: 11px; color: var(--text-faint); margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background: var(--state-danger-soft); border-color: var(--state-danger); color: var(--state-danger);">Vulnerable</div><div class="name">Danger</div><div class="var">--state-danger</div></div>
+    <div class="sw"><div class="chip" style="background: var(--state-warning-soft); border-color: var(--state-warning); color: var(--state-warning);">Warning</div><div class="name">Warning</div><div class="var">--state-warning</div></div>
+    <div class="sw"><div class="chip" style="background: var(--state-safe-soft); border-color: var(--state-safe); color: var(--state-safe);">Patched</div><div class="name">Safe</div><div class="var">--state-safe</div></div>
+    <div class="sw"><div class="chip" style="background: var(--state-info-soft); border-color: var(--state-info); color: var(--state-info);">Note</div><div class="name">Info</div><div class="var">--state-info</div></div>
+  </div>
+  <div class="note">Security diagrams pair <b style="color:var(--state-danger)">--diagram-vulnerable</b> against <b style="color:var(--state-safe)">--diagram-patched</b> — distinct from the rose/iris brand accents.</div>
+</body>
+</html>
